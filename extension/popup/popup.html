@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browser Proxy Client</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="panel">
+    <header class="brand">
+      <img src="../assets/brand-mark.svg" alt="" class="logo">
+      <div>
+        <h1>Browser Proxy Client</h1>
+        <p class="subtitle">Browser-only connection prototype</p>
+      </div>
+    </header>
+
+    <section class="status-card" aria-live="polite">
+      <span class="status-dot" id="status-dot"></span>
+      <div>
+        <p class="status-title" id="status-title">Checking browser…</p>
+        <p class="status-detail" id="status-detail">Checking Chrome proxy API availability.</p>
+      </div>
+    </section>
+
+    <div class="notice">
+      <strong>Prototype mode</strong>
+      <p>No proxy settings are changed. No VPN connection is started.</p>
+    </div>
+
+    <button id="check-button" type="button">Check again</button>
+    <p class="footer">Version 0.1.0</p>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>
