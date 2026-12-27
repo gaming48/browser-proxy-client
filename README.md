@@ -1,34 +1,36 @@
-# Mikan Browser VPN
+# Browser Proxy Client
 
-A Chrome-only VPN client for Mikan subscriptions.
+A Chrome-only proxy client designed to work with subscription formats used by Mikan-compatible services.
 
 ## Product goal
 
-Route traffic from the Chrome browser through a selected Mikan node while leaving Windows networking and all other applications unchanged.
+Route Chrome browser traffic through a selected remote node while leaving Windows networking and all other applications unchanged. The product is intended to work without a Native Companion, but this has not yet been technically proven.
 
-## Important architecture constraint
+## Architecture constraints
 
-Chrome's proxy API configures an HTTP(S) or SOCKS proxy endpoint; it does not implement Mikan transport protocols such as VLESS, VMess, Trojan, Hysteria2, or TUIC. A subscription parser alone is therefore not a working VPN client.
+Chrome's proxy API selects an HTTP(S) or SOCKS proxy endpoint. It does not implement transports such as VLESS, VMess, Trojan, Hysteria2, or TUIC. Parsing a subscription is not the same as carrying network traffic.
 
-The project will not claim companion-free operation until a browser-compatible transport engine and its networking constraints have been proven with a working prototype.
+We will not claim companion-free VPN support until a working prototype proves end-to-end traffic through a supported transport.
 
-## Development principles
+## Safety and development principles
 
-- Keep the existing `mikan-browser-client` repository untouched.
-- Do not change Mikan server settings, nodes, subscriptions, or user data.
-- Do not change Windows VPN settings, system proxy settings, or route tables.
+- Keep the legacy `mikan-browser-client` repository untouched.
+- Do not change remote service settings, nodes, subscriptions, or user data.
+- Do not change Windows VPN settings, system proxy settings, DNS settings, or route tables.
 - Never commit subscription URLs, access tokens, UUIDs, passwords, or other credentials.
-- Validate browser-only routing and verify the browser's external IP before calling a connection successful.
-- Prefer small, testable milestones over a large rewrite.
+- Do not log secrets or include them in diagnostic output.
+- Verify browser egress and confirm other applications retain their normal network path.
+- Restore Chrome's previous proxy configuration on disconnect and handle failures safely.
+- Build in small, testable milestones.
 
-## Initial milestones
+## Milestones
 
-1. **Feasibility prototype:** determine whether a supported transport engine can run in a Chrome extension environment and identify the required browser APIs or external infrastructure.
-2. **Subscription handling:** safely fetch and parse supported Mikan subscription formats without exposing secrets in logs or UI.
-3. **Browser routing:** implement Chrome-only proxy routing with explicit connect/disconnect and fail-safe cleanup.
-4. **Reliability and security:** test reconnects, proxy failures, permissions, credential handling, and privacy.
+1. **Feasibility prototype:** prove whether a browser-compatible transport can operate within Chrome extension constraints.
+2. **Subscription handling:** safely retrieve and parse supported subscription formats.
+3. **Browser-only routing:** implement explicit connect/disconnect and fail-safe cleanup.
+4. **Reliability and security:** test failures, reconnects, credential handling, permissions, and privacy.
 5. **Store readiness:** document permissions, data use, and Chrome Web Store requirements.
 
 ## Current status
 
-Scaffold only. No VPN engine or working connection is implemented yet.
+Project foundation and feasibility planning. No transport engine or working VPN connection is implemented yet.
