@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">Browser Proxy Client</title>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffad32"/>
+      <stop offset="1" stop-color="#f4511e"/>
+    </linearGradient>
+  </defs>
+  <path d="M64 7 110 24 115 65 96 105 64 122 32 105 13 65 18 24Z" fill="url(#orange)"/>
+  <circle cx="60" cy="58" r="31" fill="none" stroke="#fff5df" stroke-width="6"/>
+  <path d="M29 58h62M60 27c-12 12-12 50 0 62M60 27c12 12 12 50 0 62" fill="none" stroke="#fff5df" stroke-width="4" stroke-linecap="round"/>
+  <path d="M25 72c20 13 54 7 78-18" fill="none" stroke="#fff5df" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="91" cy="91" r="22" fill="#fff5df"/>
+  <rect x="81" y="89" width="20" height="15" rx="3" fill="#f4511e"/>
+  <path d="M85 89v-5a6 6 0 0 1 12 0v5" fill="none" stroke="#f4511e" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="91" cy="96" r="2" fill="#fff5df"/>
+</svg>
